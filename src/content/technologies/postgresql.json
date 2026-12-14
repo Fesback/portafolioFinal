@@ -1,0 +1,11 @@
+{
+  "name": "PostgreSQL",
+  "category": "Data & Persistence",
+  "description": "Relational modelling, careful indexes and migrations that stay reversible.",
+  "usedIn": [
+    "citafacil",
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#postgresql",
+  "order": 9
+}

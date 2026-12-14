@@ -1,0 +1,11 @@
+{
+  "name": "OAuth / JWT",
+  "category": "Backend & Security",
+  "description": "Scoped sessions, refresh rotation and role-aware access for clinic staff.",
+  "usedIn": [
+    "citafacil",
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#oauth-jwt",
+  "order": 8
+}

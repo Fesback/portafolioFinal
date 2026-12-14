@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Fallback = CollectionEntry<'terminal'>['data']['fallback'];
+
+interface Props {
+  data: Fallback;
+  class?: string;
+}
+
+const { data, class: className = '' } = Astro.props;
+---
+
+<div class:list={['fallback-copy', className]}>
+  <p class="fallback-copy__heading">{data.heading}</p>
+  {data.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <p class="fallback-copy__heading">{data.skillsHeading}</p>
+  <p>{data.skills.join(' · ')}</p>
+</div>
+
+<style>
+  .fallback-copy {
+    max-width: 62ch;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--color-chalk);
+  }
+
+  .fallback-copy p {
+    margin: 0 0 12px;
+  }
+
+  .fallback-copy__heading {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+  }
+</style>

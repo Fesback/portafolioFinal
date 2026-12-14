@@ -1,0 +1,10 @@
+{
+  "name": "React",
+  "category": "Full-Stack Product",
+  "description": "Interactive surfaces, design-system primitives and stateful flows when a page needs them.",
+  "usedIn": [
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#react",
+  "order": 3
+}

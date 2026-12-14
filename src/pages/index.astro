@@ -1,0 +1,39 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import ExperienceProjects from '../components/ExperienceProjects.astro';
+import Certificates from '../components/Certificates.astro';
+import Technologies from '../components/Technologies.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) throw new Error('Profile content entry is missing.');
+const profile = profileEntry.data;
+
+const projects = await getCollection('projects');
+const experience = await getCollection('experience');
+const leadership = await getCollection('leadership');
+const certificates = await getCollection('certificates');
+const technologies = await getCollection('technologies');
+
+const terminalEntry = await getEntry('terminal', 'terminal');
+if (!terminalEntry) throw new Error('Terminal content entry is missing.');
+const terminal = terminalEntry.data;
+---
+
+<BaseLayout
+  title={`${profile.name} — Software Engineer`}
+  description={`${profile.name} is a software engineer in ${profile.city}, building full-stack products where careful systems meet calm interfaces.`}
+>
+  <Hero profile={profile} terminal={terminal} certificates={certificates} />
+  <About profile={profile} />
+  <ExperienceProjects experience={experience} leadership={leadership} projects={projects} />
+  <Certificates certificates={certificates} />
+  <Technologies technologies={technologies} projects={projects} />
+  <Contact profile={profile} />
+
+  <Footer slot="footer" profile={profile} />
+</BaseLayout>

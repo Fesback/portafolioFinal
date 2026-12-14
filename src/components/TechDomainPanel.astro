@@ -1,0 +1,375 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { CollectionEntry } from 'astro:content';
+import Chip from './Chip.astro';
+
+interface Props {
+  index: number;
+  total: number;
+  title: string;
+  subtitle: string;
+  description: string;
+  technologies: CollectionEntry<'technologies'>[];
+  projects: CollectionEntry<'projects'>[];
+  academic?: string;
+  variant?: 'desktop' | 'mobile';
+}
+
+const {
+  index,
+  total,
+  title,
+  subtitle,
+  description,
+  technologies,
+  projects,
+  academic,
+  variant = 'desktop',
+} = Astro.props;
+
+const pad = (value: number) => String(value).padStart(2, '0');
+
+const tools = [...technologies].sort((a, b) => a.data.order - b.data.order);
+const appliedTools = tools.filter((tool) => tool.data.usedIn.length > 0);
+const familiarTools = tools.filter((tool) => tool.data.usedIn.length === 0);
+
+const projectIds = [...new Set(tools.flatMap((tool) => tool.data.usedIn))];
+const appliedProjects = projectIds
+  .map((id) => projects.find((project) => project.id === id))
+  .filter((project): project is CollectionEntry<'projects'> => Boolean(project))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const sources = appliedProjects.length;
+---
+
+<div class:list={['tech-ficha', `tech-ficha--${variant}`]}>
+  <div class="tech-ficha__frame">
+    <header class="tech-ficha__head">
+      <span class="tech-ficha__label">Domain</span>
+      <span class="tech-ficha__counter" data-tech-counter>{pad(index + 1)} / {pad(total)}</span>
+    </header>
+
+    <div class="tech-ficha__scroll" data-lenis-prevent>
+      <div class="tech-ficha__body" data-tech-body>
+        <h3 class="tech-ficha__title">{title}</h3>
+        <p class="tech-ficha__subtitle">{subtitle}</p>
+        <p class="tech-ficha__description">{description}</p>
+
+        <section class="tech-ficha__section" aria-labelledby={`tech-tools-${index}`}>
+          <h4 class="tech-ficha__label" id={`tech-tools-${index}`}>Tools</h4>
+          <ul class="tech-ficha__chips">
+            {
+              appliedTools.map((tool) => (
+                <li>
+                  <Chip class="tech-chip tech-chip--applied">{tool.data.name}</Chip>
+                </li>
+              ))
+            }
+            {
+              familiarTools.map((tool) => (
+                <li>
+                  <Chip class="tech-chip tech-chip--familiar">{tool.data.name}</Chip>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="tech-ficha__section" aria-labelledby={`tech-applied-${index}`}>
+          <h4 class="tech-ficha__label" id={`tech-applied-${index}`}>Applied in</h4>
+          {
+            appliedProjects.length > 0 ? (
+              <ul class="tech-ficha__projects">
+                {appliedProjects.map((project) => (
+                  <li data-tech-project-row>
+                    <a href={`#project-${project.id}`}>
+                      <span>{project.data.title}</span>
+                      <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="tech-ficha__empty">No public project references yet.</p>
+            )
+          }
+        </section>
+
+        {
+          academic && (
+            <section class="tech-ficha__section" aria-labelledby={`tech-academic-${index}`}>
+              <h4 class="tech-ficha__label" id={`tech-academic-${index}`}>
+                Academic
+              </h4>
+              <p class="tech-ficha__academic">{academic}</p>
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    <footer class="tech-ficha__foot">
+      <span class="tech-ficha__label">Stack map</span>
+      <span class="tech-ficha__count">{pad(tools.length)} tools · {pad(sources)} sources</span>
+    </footer>
+  </div>
+</div>
+
+<style>
+  .tech-ficha {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    padding: 8px;
+    background-color: var(--color-white);
+  }
+
+  .tech-ficha__frame {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    border: 1px solid var(--color-smoke-deep);
+    background-color: var(--color-white);
+  }
+
+  .tech-ficha__head,
+  .tech-ficha__foot {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 22px;
+  }
+
+  .tech-ficha__head {
+    border-bottom: 1px solid var(--color-smoke-deep);
+  }
+
+  .tech-ficha__foot {
+    border-top: 1px solid var(--color-smoke-deep);
+  }
+
+  .tech-ficha__label {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+
+  .tech-ficha__foot .tech-ficha__label {
+    font-size: 10px;
+  }
+
+  .tech-ficha__counter {
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    color: var(--color-stone);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tech-ficha__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-smoke-deep) transparent;
+  }
+
+  .tech-ficha__scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .tech-ficha__scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .tech-ficha__scroll::-webkit-scrollbar-thumb {
+    background-color: var(--color-smoke-deep);
+  }
+
+  .tech-ficha__body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 26px 22px 28px;
+  }
+
+  .tech-ficha__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .tech-ficha__subtitle {
+    margin-top: -12px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+
+  .tech-ficha__description {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-graphite);
+  }
+
+  .tech-ficha__section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-smoke-deep);
+  }
+
+  .tech-ficha__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :global(.tech-chip.chip) {
+    min-height: 28px;
+    padding: 5px 9px;
+    border-radius: 0;
+    background-color: transparent;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+  }
+
+  :global(.tech-chip--applied.chip) {
+    border-color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+    color: var(--color-ink);
+  }
+
+  :global(.tech-chip--familiar.chip) {
+    border-color: var(--color-smoke-deep);
+    border-style: dashed;
+    color: var(--color-stone);
+  }
+
+  .tech-ficha__projects {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-smoke-deep);
+  }
+
+  .tech-ficha__projects li {
+    border-bottom: 1px solid var(--color-smoke-deep);
+  }
+
+  .tech-ficha__projects a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 10px;
+    margin-inline: -10px;
+    transition: background-color 0.2s ease;
+  }
+
+  .tech-ficha__projects a:hover,
+  .tech-ficha__projects a:focus-visible {
+    background-color: color-mix(in srgb, var(--color-smoke) 60%, transparent);
+  }
+
+  .tech-ficha__projects span {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .tech-ficha__projects :global(svg) {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    color: var(--color-ink);
+    transition: transform 0.2s ease;
+  }
+
+  .tech-ficha__projects a:hover :global(svg),
+  .tech-ficha__projects a:focus-visible :global(svg) {
+    transform: translate(3px, -3px);
+  }
+
+  .tech-ficha__academic,
+  .tech-ficha__empty {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--color-graphite);
+  }
+
+  .tech-ficha__count {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    color: var(--color-stone);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .tech-ficha--mobile {
+    height: auto;
+    padding: 0;
+  }
+
+  .tech-ficha--mobile .tech-ficha__frame {
+    height: auto;
+  }
+
+  .tech-ficha--mobile .tech-ficha__scroll {
+    overflow: visible;
+  }
+
+  @media (max-width: 600px) {
+    .tech-ficha__head,
+    .tech-ficha__foot {
+      padding: 13px 18px;
+    }
+
+    .tech-ficha__body {
+      padding: 22px 18px 24px;
+    }
+
+    .tech-ficha__title {
+      font-size: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tech-ficha__projects a,
+    .tech-ficha__projects :global(svg) {
+      transition: none;
+    }
+  }
+</style>

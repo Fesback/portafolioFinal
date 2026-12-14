@@ -1,0 +1,201 @@
+{
+  "label": "WORKBENCH",
+  "title": "sebastian@lima: ~",
+  "prompt": "~ $ ",
+  "idleMessage": "type help to see commands",
+  "unknownMessage": "command not found: {command}. type help",
+  "chips": ["help", "skills", "education", "certs", "contact", "resume"],
+  "scenes": [
+    {
+      "id": "identity",
+      "commands": [
+        {
+          "command": "whoami",
+          "lines": [
+            "sebastian bismarck",
+            "backend developer · systems engineering student",
+            "lima, peru"
+          ]
+        },
+        {
+          "command": "stack --primary",
+          "lines": ["java · spring boot · python · fastapi · postgresql"]
+        },
+        {
+          "command": "status",
+          "lines": ["systems engineering @ upn · 2025 — present"]
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "commands": [
+        {
+          "command": "cat ~/infra.conf",
+          "lines": [
+            { "key": "os", "value": "linux (rocky) · windows server" },
+            { "key": "virtual", "value": "oracle virtualbox" },
+            { "key": "identity", "value": "active directory · users & groups" },
+            { "key": "network", "value": "ipv4 · subnetting · dns" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "commands": [
+        {
+          "command": "auth --flow",
+          "lines": [
+            { "key": "1", "value": "POST /login       credentials validated" },
+            { "key": "2", "value": "server signs JWT  header.payload.signature" },
+            { "key": "3", "value": "client sends      Authorization: Bearer <token>" },
+            { "key": "4", "value": "filter verifies   signature · expiry · role" }
+          ]
+        },
+        {
+          "command": "certs --filter security",
+          "lines": ["introducción a la ciberseguridad · hacker mentor"]
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "commands": [
+        {
+          "command": "tree src/main",
+          "lines": [
+            { "key": "controller/", "value": "http in/out · validation" },
+            { "key": "service/", "value": "business logic" },
+            { "key": "repository/", "value": "data access" },
+            { "key": "model/", "value": "entities · dtos" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "commands": [
+        {
+          "command": "cloud --list",
+          "lines": [
+            "aws · azure · google cloud   (introductory)",
+            "cert: cloud computing · universidad nacional de ingeniería"
+          ]
+        }
+      ]
+    }
+  ],
+  "commands": {
+    "help": {
+      "lines": [
+        { "key": "help", "value": "show this list" },
+        { "key": "whoami", "value": "identity and location" },
+        { "key": "stack", "value": "primary stack" },
+        { "key": "skills", "value": "languages, frameworks, tools and libraries" },
+        { "key": "education", "value": "education timeline" },
+        { "key": "certs", "value": "certifications" },
+        { "key": "contact", "value": "email and profiles" },
+        { "key": "resume", "value": "open the CV" },
+        { "key": "clear", "value": "clear the screen" },
+        { "key": "auto", "value": "resume the demo" }
+      ]
+    },
+    "whoami": {
+      "lines": [
+        "sebastian bismarck",
+        "backend developer · systems engineering student",
+        "lima, peru"
+      ]
+    },
+    "stack": {
+      "lines": ["java · spring boot · python · fastapi · postgresql"]
+    },
+    "status": {
+      "lines": ["systems engineering @ upn · 2025 — present"]
+    },
+    "skills": {
+      "lines": [
+        { "key": "languages", "value": "java, python, javascript, typescript, sql" },
+        { "key": "frameworks", "value": "spring boot, fastapi, react, astro, tailwindcss" },
+        {
+          "key": "tools",
+          "value": "git, github, docker, docker compose, postman, maven, intellij idea, vs code"
+        },
+        {
+          "key": "libraries",
+          "value": "jwt, lombok, axios, react router, pydantic, uvicorn, jakarta validation"
+        },
+        { "key": "cloud", "value": "aws, azure, google cloud (introductory)" }
+      ]
+    },
+    "education": {
+      "target": "#about",
+      "lines": [
+        "upn · universidad privada del norte",
+        "ingeniería de sistemas computacionales · 2025 — presente",
+        "",
+        "ies cibertec",
+        "bachiller en computación e informática · 2021 — 2025"
+      ]
+    },
+    "certs": {
+      "target": "#certificates",
+      "lines": ["{certificates}"]
+    },
+    "contact": {
+      "target": "#contact",
+      "lines": ["email: {email}", "github: {github}", "linkedin: {linkedin}"]
+    },
+    "resume": {
+      "action": "resume",
+      "lines": ["opening {resume}"]
+    },
+    "clear": {
+      "lines": []
+    },
+    "auto": {
+      "action": "auto",
+      "lines": []
+    }
+  },
+  "fallback": {
+    "heading": "Presentation",
+    "paragraphs": [
+      "Sebastian Bismarck is a backend developer and systems engineering student in Lima, Peru. He works across Java, Spring Boot, Python, FastAPI and PostgreSQL, with a focus on Linux infrastructure, Active Directory and networking.",
+      "Education: systems engineering at UPN (2025 — present) and a degree in computer and information science at IES Cibertec (2021 — 2025). Certifications include cloud computing at Universidad Nacional de Ingeniería and Introduction to Cybersecurity with Hacker Mentor.",
+      "Contact: email {email}, GitHub {github}, LinkedIn {linkedin}."
+    ],
+    "skillsHeading": "Skills",
+    "skills": [
+      "java",
+      "python",
+      "javascript",
+      "typescript",
+      "sql",
+      "spring boot",
+      "fastapi",
+      "react",
+      "astro",
+      "tailwindcss",
+      "git",
+      "github",
+      "docker",
+      "docker compose",
+      "postman",
+      "maven",
+      "intellij idea",
+      "vs code",
+      "jwt",
+      "lombok",
+      "axios",
+      "react router",
+      "pydantic",
+      "uvicorn",
+      "jakarta validation",
+      "aws",
+      "azure",
+      "google cloud (introductory)"
+    ]
+  }
+}

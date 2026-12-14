@@ -1,0 +1,14 @@
+{
+  "order": 1,
+  "title": "CitaFacil",
+  "summary": "Small clinics were losing bookings to phone tag and no-shows. I designed and built a booking platform that turns availability into a two-tap flow, with automated reminders and a calm schedule view for staff. Pilot clinics cut no-shows by 28% in the first quarter.",
+  "tags": ["Astro", "TypeScript", "PostgreSQL", "Redis"],
+  "year": "2025",
+  "role": "Design & full-stack build",
+  "video": "/projects/citafacil/demo.mp4",
+  "webm": "/projects/citafacil/demo.webm",
+  "poster": "/projects/citafacil/poster.jpg",
+  "mediaAlt": "Screen recording of the CitaFacil booking calendar and confirmation flow",
+  "repoUrl": "https://github.com/sebastianbismarck",
+  "liveUrl": "https://example.com"
+}

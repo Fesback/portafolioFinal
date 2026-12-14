@@ -1,0 +1,10 @@
+{
+  "name": "n8n",
+  "category": "Analytics & Automation",
+  "description": "Reminder and hand-off automations with visible runs and retry behaviour.",
+  "usedIn": [
+    "citafacil"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#n8n",
+  "order": 21
+}

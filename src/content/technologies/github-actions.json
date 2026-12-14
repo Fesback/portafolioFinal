@@ -1,0 +1,12 @@
+{
+  "name": "GitHub Actions",
+  "category": "Quality & Delivery",
+  "description": "Preview builds, type checks and performance budgets on every pull request.",
+  "usedIn": [
+    "citafacil",
+    "novashop",
+    "hydro3d"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#github-actions",
+  "order": 17
+}

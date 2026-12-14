@@ -1,0 +1,10 @@
+{
+  "name": "Docker",
+  "category": "Quality & Delivery",
+  "description": "Reproducible local and production environments for API and worker services.",
+  "usedIn": [
+    "hydro3d"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#docker",
+  "order": 18
+}

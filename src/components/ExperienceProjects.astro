@@ -1,0 +1,222 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+import SectionHeader from './SectionHeader.astro';
+import TimelineItem from './TimelineItem.astro';
+
+interface Props {
+  experience: CollectionEntry<'experience'>[];
+  leadership: CollectionEntry<'leadership'>[];
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { experience, leadership, projects } = Astro.props;
+
+const experienceEntries = [...experience].sort((a, b) => a.data.order - b.data.order);
+const leadershipEntries = [...leadership].sort((a, b) => a.data.order - b.data.order);
+const projectEntries = [...projects].sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="work section" aria-label="Experience and selected projects">
+  <div class="shell work__shell">
+    <div class="work__grid" data-work>
+      <section class="work__experience" id="experience" aria-labelledby="experience-title">
+        <div class="work__experience-inner">
+          <SectionHeader
+            eyebrow="Experience"
+            title={['Practice,', 'in sequence.']}
+            id="experience-title"
+            class="work__header"
+          />
+
+          <div class="timeline" data-timeline>
+            <span class="timeline__track" aria-hidden="true">
+              <span class="timeline__progress" data-timeline-progress></span>
+            </span>
+            <ol class="timeline__list">
+              {experienceEntries.map((entry) => <TimelineItem entry={entry} />)}
+            </ol>
+          </div>
+
+          {
+            leadershipEntries.length > 0 && (
+              <div class="leadership" data-reveal>
+                <div class="leadership__head">
+                  <span class="eyebrow">
+                    <span>Leadership</span>
+                    <span class="eyebrow-line" aria-hidden="true" />
+                  </span>
+                </div>
+                <div class="leadership__list">
+                  {leadershipEntries.map((entry) => (
+                    <div class="leadership__item">
+                      <div class="leadership__meta">
+                        <span class="micro">{entry.data.period}</span>
+                        <span class="micro">{entry.data.title}</span>
+                      </div>
+                      <h3 class="leadership__org">{entry.data.organization}</h3>
+                      <p class="leadership__description">{entry.data.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+        </div>
+      </section>
+
+      <section class="work__projects" id="projects" aria-labelledby="projects-title">
+        <SectionHeader
+          eyebrow="Selected Projects"
+          title="Selected projects."
+          id="projects-title"
+          class="work__header"
+        />
+
+        <div class="work__project-list">
+          {projectEntries.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    background-color: var(--color-paper);
+  }
+
+  .work__shell {
+    max-width: 1360px;
+    padding-inline: clamp(24px, 4vw, 56px);
+  }
+
+  .work__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  :global(.work__header) {
+    margin-bottom: 40px;
+  }
+
+  :global(.work__header .section-title) {
+    font-size: clamp(28px, 2.6vw, 38px);
+  }
+
+  @media (min-width: 480px) {
+    :global(.work__projects .work__header .section-title) {
+      white-space: nowrap;
+    }
+  }
+
+  .timeline {
+    position: relative;
+  }
+
+  .timeline__track {
+    position: absolute;
+    top: 5px;
+    bottom: 0;
+    left: 5px;
+    width: 1px;
+    overflow: hidden;
+    background-color: var(--color-smoke-deep);
+  }
+
+  .timeline__progress {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-ink);
+    transform: scaleY(0);
+    transform-origin: top center;
+    will-change: transform;
+  }
+
+  .timeline__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .leadership {
+    margin-top: 42px;
+    padding-top: 26px;
+    border-top: 1px solid var(--color-smoke-deep);
+  }
+
+  .leadership__head .eyebrow {
+    font-size: 10px;
+  }
+
+  .leadership__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 20px;
+  }
+
+  .leadership__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .leadership__meta .micro {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .leadership__org {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+
+  .leadership__description {
+    max-width: 46ch;
+    margin-top: 6px;
+    color: var(--color-graphite);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .work__project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  @media (min-width: 1024px) {
+    .work__grid {
+      grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+      gap: 56px;
+    }
+
+    .work__projects {
+      position: relative;
+    }
+
+    .work__projects::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -28px;
+      width: 1px;
+      content: '';
+      background-color: var(--color-smoke-deep);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline__progress {
+      transform: scaleY(1);
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import { getEntry } from 'astro:content';
+import Navbar from '../components/Navbar.astro';
+import ScrollProgress from '../components/ScrollProgress.astro';
+import serifFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) throw new Error('Profile content entry is missing.');
+
+const profile = profileEntry.data;
+
+const {
+  title = `${profile.name} — Software Engineer`,
+  description = 'Sebastian Bismarck is a full-stack software engineer building careful systems and calm interfaces. Selected projects, experience and credentials.',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://sebastianbismarck.dev');
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL('/og-image.jpg', site);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: 'Software Engineer',
+  url: site.origin,
+  email: `mailto:${profile.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: profile.city.split(',')[0]?.trim(),
+    addressCountry: 'PE',
+  },
+  sameAs: [profile.github, profile.linkedin],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={profile.name} />
+    <meta name="theme-color" content="#F6F6F4" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href={serifFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name} — portfolio`} />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <style>
+        .site-nav {
+          position: relative;
+          visibility: visible;
+          transform: none;
+          border-bottom-color: var(--color-smoke-deep);
+        }
+        .site-nav__toggle,
+        .site-nav__resume {
+          display: none;
+        }
+        .scroll-progress {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <ScrollProgress />
+    <Navbar monogram={profile.monogram} resume={profile.resume} email={profile.email} />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
+
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

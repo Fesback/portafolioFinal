@@ -1,0 +1,10 @@
+{
+  "name": "OpenAI API",
+  "category": "AI & Optimization",
+  "description": "Constrained assistants for summarising support threads and drafting replies.",
+  "usedIn": [
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#openai-api",
+  "order": 13
+}

@@ -1,0 +1,10 @@
+{
+  "name": "pgvector",
+  "category": "AI & Optimization",
+  "description": "Semantic search over catalogue content without adding a second datastore.",
+  "usedIn": [
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#pgvector",
+  "order": 14
+}

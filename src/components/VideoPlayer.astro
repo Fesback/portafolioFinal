@@ -1,0 +1,259 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  mp4: string;
+  webm?: string;
+  poster: string;
+  alt: string;
+  title: string;
+}
+
+const { mp4, webm, poster, alt, title } = Astro.props;
+---
+
+<div
+  class="video-player"
+  data-video-player
+  data-state="paused"
+  data-mp4={mp4}
+  data-webm={webm}
+  data-title={title}
+>
+  <video
+    class="video-player__media"
+    poster={poster}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+    tabindex="-1"
+    data-video
+  ></video>
+  <p class="sr-only">{alt}</p>
+
+  <div class="video-player__chrome" aria-hidden="true">
+    <span class="video-player__dot"></span>
+    <span class="micro">Demo / screen capture</span>
+  </div>
+
+  <button
+    class="video-player__control"
+    type="button"
+    aria-label={`Play ${title} demo`}
+    aria-pressed="false"
+    data-video-control
+  >
+    <span class="video-player__icon video-player__icon--play" aria-hidden="true">
+      <Icon name="lucide:play" />
+    </span>
+    <span class="video-player__icon video-player__icon--pause" aria-hidden="true">
+      <Icon name="lucide:pause" />
+    </span>
+  </button>
+</div>
+
+<style>
+  .video-player {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--color-charcoal);
+  }
+
+  .video-player__media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.7s var(--ease-editorial);
+  }
+
+  .video-player:hover .video-player__media {
+    transform: scale(1.02);
+  }
+
+  .video-player__chrome {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: rgba(246, 246, 244, 0.76);
+    pointer-events: none;
+  }
+
+  .video-player__chrome .micro {
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    color: rgba(246, 246, 244, 0.68);
+  }
+
+  .video-player__dot {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: rgba(246, 246, 244, 0.8);
+    box-shadow: 0 0 0 3px rgba(246, 246, 244, 0.13);
+  }
+
+  .video-player__control {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(246, 246, 244, 0.35);
+    background-color: rgba(20, 20, 20, 0.78);
+    color: var(--color-paper);
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .video-player__control:hover {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    border-color: var(--color-paper);
+  }
+
+  .video-player__control :global(svg) {
+    width: 13px;
+    height: 13px;
+    stroke-width: 1.6;
+  }
+
+  .video-player__icon {
+    display: none;
+  }
+
+  .video-player[data-state='paused'] .video-player__icon--play,
+  .video-player[data-state='playing'] .video-player__icon--pause {
+    display: inline-flex;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .video-player__media,
+    .video-player__control {
+      transition: none;
+    }
+
+    .video-player:hover .video-player__media {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const players = Array.from(document.querySelectorAll<HTMLElement>('[data-video-player]'));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  players.forEach((player) => {
+    const video = player.querySelector<HTMLVideoElement>('[data-video]');
+    const control = player.querySelector<HTMLButtonElement>('[data-video-control]');
+    const title = player.dataset.title ?? 'project';
+    if (!video || !control) return;
+
+    let loaded = false;
+    let userPaused = false;
+
+    const setState = (playing: boolean) => {
+      player.dataset.state = playing ? 'playing' : 'paused';
+      control.setAttribute('aria-pressed', String(playing));
+      control.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${title} demo`);
+    };
+
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+
+      const webm = player.dataset.webm;
+      const mp4 = player.dataset.mp4;
+
+      if (webm) {
+        const source = document.createElement('source');
+        source.src = webm;
+        source.type = 'video/webm';
+        video.append(source);
+      }
+
+      if (mp4) {
+        const source = document.createElement('source');
+        source.src = mp4;
+        source.type = 'video/mp4';
+        video.append(source);
+      }
+
+      video.load();
+    };
+
+    const play = () => {
+      load();
+      const attempt = video.play();
+      if (attempt) {
+        attempt.then(() => setState(true)).catch(() => setState(false));
+      }
+    };
+
+    const pause = () => {
+      video.pause();
+      setState(false);
+    };
+
+    const lazyObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          load();
+          lazyObserver.disconnect();
+        }
+      },
+      { rootMargin: '420px 0px' },
+    );
+
+    lazyObserver.observe(player);
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+
+        if (entry.isIntersecting) {
+          if (!reduced.matches && !userPaused) play();
+        } else {
+          pause();
+        }
+      },
+      { threshold: 0.6 },
+    );
+
+    visibilityObserver.observe(player);
+
+    control.addEventListener('click', () => {
+      if (video.paused) {
+        userPaused = false;
+        play();
+      } else {
+        userPaused = true;
+        pause();
+      }
+    });
+
+    video.addEventListener('play', () => setState(true));
+    video.addEventListener('pause', () => setState(false));
+
+    reduced.addEventListener('change', (event) => {
+      if (event.matches) {
+        userPaused = true;
+        pause();
+      }
+    });
+  });
+</script>

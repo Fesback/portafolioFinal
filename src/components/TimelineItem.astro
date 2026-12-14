@@ -1,0 +1,119 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'experience'>;
+}
+
+const { entry } = Astro.props;
+const { company, role, location, start, end, bullets } = entry.data;
+---
+
+<li class="timeline-item" data-timeline-item>
+  <span class="timeline-item__node" data-timeline-node aria-hidden="true"></span>
+  <div class="timeline-item__meta">
+    <span class="micro">{start} — {end}</span>
+    <span class="micro">{location}</span>
+  </div>
+  <h3 class="timeline-item__company">{company}</h3>
+  <p class="timeline-item__role">{role}</p>
+  <ul class="timeline-item__bullets">
+    {bullets.map((bullet) => <li>{bullet}</li>)}
+  </ul>
+</li>
+
+<style>
+  .timeline-item {
+    position: relative;
+    padding-left: 30px;
+    padding-bottom: 32px;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-item__node {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--color-stone-soft);
+    border-radius: 50%;
+    background-color: var(--color-paper);
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      transform 0.35s var(--ease-editorial);
+  }
+
+  .timeline-item.is-active .timeline-item__node {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    transform: scale(1.05);
+  }
+
+  .timeline-item__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 6px;
+  }
+
+  .timeline-item__meta .micro {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  .timeline-item__meta .micro:last-child {
+    text-align: right;
+    color: var(--color-stone);
+  }
+
+  .timeline-item__company {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 1.65vw, 24px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .timeline-item__role {
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 450;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+
+  .timeline-item__bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 46ch;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-graphite);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .timeline-item__bullets li {
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .timeline-item__bullets li::before {
+    position: absolute;
+    top: 0.72em;
+    left: 0;
+    width: 5px;
+    height: 1px;
+    content: '';
+    background-color: var(--color-stone-soft);
+  }
+</style>

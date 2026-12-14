@@ -1,0 +1,11 @@
+{
+  "name": "Node.js",
+  "category": "Backend & Security",
+  "description": "Services and tooling with small, explicit interfaces and predictable error paths.",
+  "usedIn": [
+    "citafacil",
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#node-js",
+  "order": 5
+}

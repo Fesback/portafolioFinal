@@ -1,0 +1,146 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ContactLink from './ContactLink.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  profile: CollectionEntry<'profile'>['data'];
+}
+
+const { profile } = Astro.props;
+
+const formatHandle = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<section class="contact section grain theme-dark" id="contact" aria-labelledby="contact-title">
+  <div class="shell contact__inner">
+    <div class="contact__lead">
+      <SectionHeader
+        eyebrow="Contact"
+        title={['Let’s build', 'something together.']}
+        id="contact-title"
+        dark
+        class="contact__header"
+      />
+
+      <p class="contact__copy" data-reveal>
+        Backend developer and systems engineering student. If you'd like to talk about a project or
+        an opportunity, write to me.
+      </p>
+    </div>
+
+    <div class="contact__links" data-reveal>
+      <ContactLink
+        label="Email"
+        value={profile.email}
+        href={`mailto:${profile.email}`}
+        icon="mail"
+      />
+      <ContactLink
+        label="GitHub"
+        value={formatHandle(profile.github)}
+        href={profile.github}
+        icon="github"
+        external
+      />
+      <ContactLink
+        label="LinkedIn"
+        value={formatHandle(profile.linkedin)}
+        href={profile.linkedin}
+        icon="linkedin"
+        external
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    overflow: hidden;
+    background-color: var(--color-charcoal);
+    color: var(--color-chalk);
+  }
+
+  .contact__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+    align-items: end;
+  }
+
+  .contact__lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  :global(.contact__header .section-title) {
+    color: var(--color-chalk);
+  }
+
+  .contact__copy {
+    max-width: 470px;
+    color: var(--color-chalk-dim);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .contact__availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 6px;
+  }
+
+  .contact__availability .micro {
+    font-size: 8.5px;
+    letter-spacing: 0.15em;
+    color: var(--color-chalk-dim);
+  }
+
+  .contact__dot {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-chalk);
+    box-shadow: 0 0 0 4px rgba(237, 237, 234, 0.09);
+  }
+
+  .contact__links {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid transparent;
+  }
+
+  @media (min-width: 768px) {
+    :global(.contact__header) {
+      margin-bottom: 16px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .contact__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(340px, 5fr);
+      gap: 64px;
+    }
+
+    .contact__links {
+      padding-bottom: 6px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .contact__inner {
+      gap: 96px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact__copy {
+      font-size: 15px;
+    }
+  }
+</style>

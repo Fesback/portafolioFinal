@@ -1,0 +1,10 @@
+{
+  "name": "Fastify",
+  "category": "Backend & Security",
+  "description": "Typed HTTP APIs with schema validation at the edge and tight response budgets.",
+  "usedIn": [
+    "hydro3d"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#fastify",
+  "order": 6
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Astro",
+  "category": "Full-Stack Product",
+  "description": "Content-first pages with islands only where interaction earns its place. Used for this portfolio.",
+  "usedIn": [
+    "citafacil"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#astro",
+  "order": 1
+}

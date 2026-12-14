@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CredentialCard from './CredentialCard.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  certificates: CollectionEntry<'certificates'>[];
+}
+
+const { certificates } = Astro.props;
+const sorted = [...certificates].sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="certificates section" id="certificates" aria-labelledby="certificates-title">
+  <div class="shell">
+    <SectionHeader
+      eyebrow="Certificates"
+      title="Credential archive."
+      description="A compact record of formal training and technical foundations. Verified links open with the issuing organisation in a new tab."
+      id="certificates-title"
+      class="certificates__header"
+    />
+
+    <div class="certificates__grid">
+      {sorted.map((credential) => <CredentialCard credential={credential} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .certificates {
+    background-color: var(--color-smoke);
+  }
+
+  :global(.certificates__header) {
+    margin-bottom: 32px;
+  }
+
+  @media (min-width: 768px) {
+    :global(.certificates__header) {
+      margin-bottom: 48px;
+    }
+  }
+
+  .certificates__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  @media (min-width: 720px) {
+    .certificates__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .certificates__grid {
+      gap: 40px;
+    }
+  }
+</style>

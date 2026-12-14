@@ -1,0 +1,10 @@
+{
+  "name": "Python",
+  "category": "AI & Optimization",
+  "description": "Data preparation, terrain processing and reproducible analysis scripts.",
+  "usedIn": [
+    "hydro3d"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#python",
+  "order": 12
+}

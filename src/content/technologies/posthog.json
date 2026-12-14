@@ -1,0 +1,10 @@
+{
+  "name": "PostHog",
+  "category": "Analytics & Automation",
+  "description": "Privacy-aware product analytics focused on a small set of decisions, not vanity metrics.",
+  "usedIn": [
+    "citafacil"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#posthog",
+  "order": 19
+}

@@ -1,0 +1,10 @@
+{
+  "name": "SQLite",
+  "category": "Data & Persistence",
+  "description": "Local-first storage for field tools that must work before they can sync.",
+  "usedIn": [
+    "hydro3d"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#sqlite",
+  "order": 11
+}

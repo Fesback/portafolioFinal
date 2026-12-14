@@ -1,0 +1,21 @@
+{
+  "name": "Sebastian Bismarck",
+  "firstName": "Sebastian",
+  "lastName": "Bismarck",
+  "monogram": "S · B",
+  "eyebrow": "BACKEND DEVELOPER | SYSTEMS ENGINEERING | LIMA, PERU",
+  "heroValue": ["Software engineered", "with intention."],
+  "heroParagraph": "I build full-stack products where careful systems meet a calm interface. Less friction, more clarity — from the data model to the last pixel.",
+  "aboutHeading": ["Careful systems.", "Calm interfaces."],
+  "aboutParagraphs": [
+    "My name is Sebastian; I am a Computer Systems Engineering student and a backend developer specialising in the design and development of software solutions. I have expertise in Python, Java, FastAPI, REST API development, relational databases and software architecture, applying object-oriented programming principles and best development practices.",
+    "My approach is geared towards building efficient, scalable and maintainable applications, prioritising code quality, system organisation and problem-solving. I am constantly developing professionally, expanding my knowledge of software engineering and exploring new technologies to strengthen my skills as a developer."
+  ],
+  "values": ["Systems thinking", "Product craft", "Accessibility", "Performance"],
+  "email": "bismarck21300@gmail.com",
+  "github": "https://github.com/Fesback",
+  "linkedin": "https://www.linkedin.com/in/sebastian-bismarck-917875286/",
+  "city": "Lima, Peru",
+  "resume": "/cv/cv.pdf",
+  "availability": "Available for select projects — 2026"
+}

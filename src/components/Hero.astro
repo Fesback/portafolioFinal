@@ -1,0 +1,371 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+import TerminalPanel from './TerminalPanel.astro';
+
+interface Props {
+  profile: CollectionEntry<'profile'>['data'];
+  terminal: CollectionEntry<'terminal'>['data'];
+  certificates: CollectionEntry<'certificates'>[];
+}
+
+const { profile, terminal, certificates } = Astro.props;
+---
+
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero__left">
+    <div class="hero__monogram" data-hero-intro>
+      <span>{profile.monogram}</span>
+      <span class="hero__monogram-rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="hero__body">
+      <p class="eyebrow hero__eyebrow" data-hero-intro>
+        <span>{profile.eyebrow}</span>
+      </p>
+
+      <h1 class="hero__name" id="hero-title">
+        <span class="line-mask">
+          <span class="line-inner hero__name-inner" data-hero-name-inner>
+            {profile.firstName}
+          </span>
+        </span>
+        <span class="line-mask">
+          <span class="line-inner hero__name-inner" data-hero-name-inner>
+            {profile.lastName}
+          </span>
+        </span>
+      </h1>
+
+      <span class="hero__rule" data-hero-rule aria-hidden="true"></span>
+
+      <p class="hero__value" data-hero-intro>
+        {profile.heroValue.map((line) => <span>{line}</span>)}
+      </p>
+
+      <p class="hero__paragraph">{profile.heroParagraph}</p>
+
+      <div class="hero__actions" data-hero-intro>
+        <Button href="#projects">View my work</Button>
+        <Button href="#contact" variant="secondary" arrow={false}>Get in touch</Button>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#about" data-hero-intro data-scroll-link>
+      <span class="micro">Scroll</span>
+      <span class="hero__scroll-line" aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <div class="hero__right grain" data-hero-panel>
+    <div class="hero__desk-grid" aria-hidden="true"></div>
+
+    <TerminalPanel terminal={terminal} profile={profile} certificates={certificates} />
+
+    <div class="hero__crosshair hero__crosshair--tl" aria-hidden="true"></div>
+    <div class="hero__crosshair hero__crosshair--br" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100svh;
+    background-color: var(--color-paper);
+  }
+
+  .hero__left {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: 0 24px 30px max(24px, calc((100vw - 1200px) / 2 + 48px));
+  }
+
+  .hero__monogram {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 26px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+  }
+
+  .hero__monogram-rule {
+    display: block;
+    width: 36px;
+    height: 1px;
+    background-color: var(--color-stone-soft);
+  }
+
+  .hero__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 600px;
+    padding-top: 48px;
+    padding-bottom: 60px;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 28px;
+    color: var(--color-stone);
+  }
+
+  .hero__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 7.9vw, 6.75rem);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    color: var(--color-ink);
+  }
+
+  .hero__name-inner {
+    display: block;
+    will-change: transform;
+  }
+
+  .hero__rule {
+    display: block;
+    width: 40px;
+    height: 1px;
+    margin-top: 30px;
+    background-color: var(--color-ink);
+    transform-origin: left center;
+  }
+
+  .hero__value {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1.8;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .hero__paragraph {
+    max-width: 420px;
+    margin-top: 22px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-graphite);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+
+  .hero__scroll {
+    position: absolute;
+    bottom: 30px;
+    left: max(24px, calc((100vw - 1200px) / 2 + 48px));
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+  }
+
+  .hero__scroll .micro {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--color-stone);
+  }
+
+  .hero__scroll-line {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 42px;
+    overflow: hidden;
+    background-color: var(--color-smoke-deep);
+  }
+
+  .hero__scroll-line::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    content: '';
+    background-color: var(--color-ink);
+    animation: scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-18px);
+    }
+    55%,
+    100% {
+      transform: translateY(44px);
+    }
+  }
+
+  .hero__right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 60svh;
+    overflow: hidden;
+    background-color: var(--color-charcoal);
+    color: var(--color-chalk);
+  }
+
+  .hero__desk-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.8;
+    background-image:
+      linear-gradient(rgba(237, 237, 234, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237, 237, 234, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .hero__desk-grid::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: radial-gradient(
+      ellipse at 50% 50%,
+      rgba(11, 11, 10, 0.94) 0%,
+      rgba(11, 11, 10, 0.72) 36%,
+      rgba(11, 11, 10, 0.18) 64%,
+      rgba(11, 11, 10, 0) 82%
+    );
+  }
+
+  .hero__crosshair {
+    position: absolute;
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    opacity: 0.28;
+  }
+
+  .hero__crosshair::before,
+  .hero__crosshair::after {
+    position: absolute;
+    content: '';
+    background-color: var(--color-chalk-dim);
+  }
+
+  .hero__crosshair::before {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+  }
+
+  .hero__crosshair::after {
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+  }
+
+  .hero__crosshair--tl {
+    top: 88px;
+    left: 34px;
+  }
+
+  .hero__crosshair--br {
+    right: 34px;
+    bottom: 74px;
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      height: 100svh;
+    }
+
+    .hero__left,
+    .hero__right {
+      min-height: 100svh;
+    }
+
+    .hero__left {
+      padding-right: 48px;
+    }
+  }
+
+  @media (min-width: 1500px) {
+    .hero__body {
+      padding-top: 24px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .hero__left {
+      min-height: auto;
+      padding-right: 24px;
+      padding-bottom: 68px;
+    }
+
+    .hero__body {
+      padding-top: 54px;
+      padding-bottom: 44px;
+    }
+
+    .hero__scroll {
+      bottom: 18px;
+    }
+
+    .hero__right {
+      min-height: 560px;
+    }
+
+    .hero__crosshair--tl {
+      top: 78px;
+      left: 22px;
+    }
+
+    .hero__crosshair--br {
+      right: 22px;
+      bottom: 34px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero__name {
+      font-size: clamp(4rem, 17.5vw, 4.5rem);
+    }
+
+    .hero__eyebrow {
+      margin-bottom: 24px;
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+    }
+
+    .hero__value {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+    }
+
+    .hero__paragraph {
+      font-size: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scroll-line::after {
+      animation: none;
+      transform: translateY(12px);
+    }
+  }
+</style>

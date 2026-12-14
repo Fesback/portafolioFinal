@@ -1,0 +1,150 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'link';
+  arrow?: boolean;
+  external?: boolean;
+  class?: string;
+  label?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  arrow = true,
+  external = false,
+  class: className = '',
+  label,
+} = Astro.props;
+
+const isExternal = external || /^https?:\/\//.test(href);
+---
+
+<a
+  href={href}
+  class:list={['btn', `btn--${variant}`, className]}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+  aria-label={label}
+>
+  <span class="btn__label"><slot /></span>
+  {
+    arrow && (
+      <span class="btn__arrow" aria-hidden="true">
+        <Icon name="lucide:arrow-up-right" />
+      </span>
+    )
+  }
+</a>
+
+<style>
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--color-ink);
+    border-radius: 0;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.28s var(--ease-editorial),
+      color 0.28s var(--ease-editorial),
+      border-color 0.28s var(--ease-editorial);
+  }
+
+  .btn__label,
+  .btn__arrow {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn__arrow {
+    display: inline-flex;
+    transition: transform 0.28s var(--ease-editorial);
+  }
+
+  .btn__arrow :global(svg) {
+    width: 14px;
+    height: 14px;
+    stroke-width: 1.4;
+  }
+
+  .btn:hover .btn__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .btn--primary {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .btn--primary:hover {
+    background-color: #2c2c29;
+    border-color: #2c2c29;
+  }
+
+  .btn--secondary {
+    overflow: hidden;
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn--secondary::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background-color: var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.34s var(--ease-editorial);
+  }
+
+  .btn--secondary:hover {
+    color: var(--color-paper);
+  }
+
+  .btn--secondary:hover::before {
+    transform: scaleX(1);
+  }
+
+  .btn--link {
+    min-height: 0;
+    padding: 0 0 5px;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+    color: var(--color-ink);
+    letter-spacing: 0.15em;
+  }
+
+  .btn--link::before {
+    display: none;
+  }
+
+  .btn--link:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn--link .btn__arrow :global(svg) {
+    width: 12px;
+    height: 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn__arrow,
+    .btn--secondary::before {
+      transition: none;
+    }
+  }
+</style>

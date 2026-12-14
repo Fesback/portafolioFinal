@@ -1,0 +1,13 @@
+{
+  "order": 3,
+  "title": "Hydro3D",
+  "summary": "Hydrological field data was trapped in dense tables that field teams could not read quickly. I turned the dataset into an explorable 3D terrain with time controls, so patterns in water level become visible in seconds. Survey review time dropped from hours to minutes.",
+  "tags": ["Three.js", "Python", "FastAPI", "WebGL"],
+  "year": "2024",
+  "role": "Visualization & API",
+  "video": "/projects/hydro3d/demo.mp4",
+  "webm": "/projects/hydro3d/demo.webm",
+  "poster": "/projects/hydro3d/poster.jpg",
+  "mediaAlt": "Screen recording of the Hydro3D terrain visualization and time scrubber",
+  "repoUrl": "https://github.com/sebastianbismarck"
+}

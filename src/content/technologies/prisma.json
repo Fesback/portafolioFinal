@@ -1,0 +1,10 @@
+{
+  "name": "Prisma",
+  "category": "Data & Persistence",
+  "description": "Typed data access and migration workflows shared by product and operations code.",
+  "usedIn": [
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#prisma",
+  "order": 10
+}

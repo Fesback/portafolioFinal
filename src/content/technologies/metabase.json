@@ -1,0 +1,10 @@
+{
+  "name": "Metabase",
+  "category": "Analytics & Automation",
+  "description": "Operational dashboards for the team closest to the work, not just leadership.",
+  "usedIn": [
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#metabase",
+  "order": 20
+}

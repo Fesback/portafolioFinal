@@ -1,0 +1,10 @@
+{
+  "name": "Next.js",
+  "category": "Full-Stack Product",
+  "description": "App Router storefronts and dashboards with deliberate caching and streaming boundaries.",
+  "usedIn": [
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#next-js",
+  "order": 4
+}

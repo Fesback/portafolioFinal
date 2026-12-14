@@ -1,0 +1,91 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string | string[];
+  description?: string;
+  id?: string;
+  dark?: boolean;
+  class?: string;
+  descriptionAlign?: 'right' | 'left';
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  id,
+  dark = false,
+  class: className = '',
+  descriptionAlign = 'right',
+} = Astro.props;
+
+const lines = Array.isArray(title) ? title : [title];
+---
+
+<header
+  class:list={['section-header', dark && 'theme-dark', className]}
+  data-section-header
+>
+  <div class="eyebrow" data-eyebrow>
+    <span>{eyebrow}</span>
+    <span class="eyebrow-line" data-eyebrow-line aria-hidden="true"></span>
+  </div>
+  <div class:list={['section-header__body', description && 'has-description']}>
+    <h2 id={id} class="section-title">
+      {
+        lines.map((line) => (
+          <span class="line-mask">
+            <span class="line-inner" data-title-line>{line}</span>
+          </span>
+        ))
+      }
+    </h2>
+    {
+      description && (
+        <p
+          class:list={['section-header__desc', descriptionAlign === 'left' && 'is-left']}
+          data-reveal
+        >
+          {description}
+        </p>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .section-header__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: end;
+  }
+
+  .section-header__desc {
+    max-width: 390px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-graphite);
+  }
+
+  .section-header__desc.is-left {
+    justify-self: start;
+  }
+
+  @media (min-width: 900px) {
+    .section-header__body.has-description {
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+      gap: 64px;
+    }
+
+    .section-header__desc {
+      justify-self: end;
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+{
+  "name": "Playwright",
+  "category": "Quality & Delivery",
+  "description": "End-to-end paths for booking, checkout and the flows that break quietly.",
+  "usedIn": [
+    "citafacil",
+    "novashop"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#playwright",
+  "order": 15
+}

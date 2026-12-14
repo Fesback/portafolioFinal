@@ -1,0 +1,12 @@
+{
+  "name": "TypeScript",
+  "category": "Full-Stack Product",
+  "description": "Strict types across product and API boundaries; fewer runtime surprises, better refactors.",
+  "usedIn": [
+    "citafacil",
+    "novashop",
+    "hydro3d"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#typescript",
+  "order": 2
+}

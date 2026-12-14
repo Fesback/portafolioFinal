@@ -1,0 +1,13 @@
+{
+  "company": "Independent Software Development",
+  "role": "Software Engineer",
+  "location": "Lima, PE",
+  "start": "2024",
+  "end": "Present",
+  "bullets": [
+    "Design and ship full-stack products for small teams, owning the path from discovery to deployment.",
+    "Cut the median page weight of three client sites by 46% through asset discipline and rendering strategy.",
+    "Set up CI, preview environments and automated checks that reduced release regressions to near zero."
+  ],
+  "order": 1
+}

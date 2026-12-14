@@ -1,0 +1,13 @@
+{
+  "company": "Technical Support",
+  "role": "IT Support Lead",
+  "location": "Lima, PE",
+  "start": "2026-01",
+  "end": "2026-04",
+  "bullets": [
+  "Coordinated technical support operations, addressing hardware and software issues across desktop and laptop equipment.",
+  "Performed diagnostics, troubleshooting, maintenance, and configuration to ensure reliable equipment operation.",
+  "Managed technical incidents and provided assistance to resolve user issues and maintain service continuity."
+  ],
+  "order": 2
+}

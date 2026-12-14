@@ -1,0 +1,13 @@
+{
+  "company": "Marketing 70",
+  "role": "Frontend Developer Intern",
+  "location": "Remote",
+  "start": "2025-08",
+  "end": "2026",
+  "bullets": [
+  "Developed responsive user interfaces using modern frontend technologies, following design and usability requirements.",
+  "Implemented reusable components and improved page layouts to ensure a consistent experience across devices.",
+  "Collaborated on frontend integration, debugging, and interface improvements throughout the development process."
+  ],
+  "order": 3
+}

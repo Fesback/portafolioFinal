@@ -1,0 +1,10 @@
+{
+  "name": "Redis",
+  "category": "Backend & Security",
+  "description": "Caching, idempotency keys and rate limiting for read-heavy booking flows.",
+  "usedIn": [
+    "citafacil"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#redis",
+  "order": 7
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Vitest",
+  "category": "Quality & Delivery",
+  "description": "Unit tests around pricing, availability and other logic with expensive mistakes.",
+  "usedIn": [
+    "novashop",
+    "hydro3d"
+  ],
+  "codeUrl": "https://github.com/sebastianbismarck#vitest",
+  "order": 16
+}

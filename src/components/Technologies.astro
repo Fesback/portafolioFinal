@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SectionHeader from './SectionHeader.astro';
+import TechExplorer from './TechExplorer.astro';
+
+interface Props {
+  technologies: CollectionEntry<'technologies'>[];
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { technologies, projects } = Astro.props;
+---
+
+<section class="technologies section" id="technologies" aria-labelledby="technologies-title">
+  <div class="shell">
+    <SectionHeader
+      eyebrow="Technologies"
+      title={['Technology', 'explorer.']}
+      description="A working map of the tools I reach for, grouped by how they show up in the work rather than by trend."
+      id="technologies-title"
+      class="technologies__header"
+    />
+
+    <TechExplorer technologies={technologies} projects={projects} />
+  </div>
+</section>
+
+<style>
+  .technologies {
+    background-color: var(--color-paper);
+  }
+
+  :global(.technologies__header) {
+    margin-bottom: 32px;
+  }
+
+  @media (min-width: 768px) {
+    :global(.technologies__header) {
+      margin-bottom: 48px;
+    }
+  }
+</style>
