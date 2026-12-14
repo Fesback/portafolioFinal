@@ -1,8 +1,10 @@
 {
   "number": "02",
-  "issuer": "Universidad Nacional de Ingeniería",
+  "issuer": "National University of Engineering",
   "issuerShort": "UNI",
   "title": "Cloud Computing",
+  "date": "Issued 2025",
   "status": "Certified",
+  "verifyUrl": "/certificates/cloud.pdf",
   "order": 2
 }

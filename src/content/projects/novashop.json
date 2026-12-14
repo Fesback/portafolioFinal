@@ -1,14 +1,14 @@
 {
   "order": 2,
   "title": "NovaShop",
-  "summary": "A growing catalogue had outgrown a patchwork of spreadsheets and manual orders. I built a commerce back office around one clear inventory model, with an order pipeline that reads at a glance. Checkout completion improved 18% after the redesign.",
-  "tags": ["Next.js", "Stripe", "Prisma", "Tailwind"],
+  "summary": "An e-commerce platform built on a microservices architecture with REST APIs and event-driven messaging via RabbitMQ. Designed for product catalog management and purchase workflows, structured for maintainability and scalability, and containerized with Docker for consistent deployment and service isolation.",
+  "tags": ["Microservices", "RabbitMQ", "Docker", "REST API"],
   "year": "2024",
-  "role": "Product engineering",
-  "video": "/projects/novashop/demo.mp4",
-  "webm": "/projects/novashop/demo.webm",
+  "role": "Full-Stack & distributed architecture",
+  "video": "/projects/novashop/nova.mp4",
+  "webm": "/projects/novashop/nova.webm",
   "poster": "/projects/novashop/poster.jpg",
-  "mediaAlt": "Screen recording of the NovaShop order dashboard and checkout settings",
-  "repoUrl": "https://github.com/sebastianbismarck",
+  "mediaAlt": "Screen recording of the NovaShop microservices workflow and commerce operations",
+  "repoUrl": "https://github.com/Fesback/NovaShopV2",
   "liveUrl": "https://example.com"
 }

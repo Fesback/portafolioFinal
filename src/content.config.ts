@@ -118,7 +118,12 @@ const certificates = defineCollection({
     title: z.string(),
     date: z.string().optional(),
     status: z.string().optional(),
-    verifyUrl: z.url().optional(),
+    verifyUrl: z
+  .string()
+  .refine((v) => v.startsWith('/') || /^https?:\/\//.test(v), {
+    message: 'Usa una URL (https://...) o una ruta que empiece con /',
+    })
+  .optional(),
     file: z.string().optional(),
     order: z.number().int().positive(),
   }),

@@ -1,8 +1,9 @@
 {
   "number": "04",
-  "issuer": "Hacker Mentor",
+  "issuer": "HackeMate",
   "issuerShort": "HM",
-  "title": "Introducción a la Ciberseguridad",
-  "date": "Issued 2025",
+  "title": "Introduction to Cybersecurity",
+  "date": "Issued 2026",
+  "verifyUrl": "/certificates/42.pdf",
   "order": 4
 }

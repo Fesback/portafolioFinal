@@ -1,13 +1,14 @@
 {
   "order": 3,
-  "title": "Hydro3D",
-  "summary": "Hydrological field data was trapped in dense tables that field teams could not read quickly. I turned the dataset into an explorable 3D terrain with time controls, so patterns in water level become visible in seconds. Survey review time dropped from hours to minutes.",
-  "tags": ["Three.js", "Python", "FastAPI", "WebGL"],
-  "year": "2024",
-  "role": "Visualization & API",
-  "video": "/projects/hydro3d/demo.mp4",
-  "webm": "/projects/hydro3d/demo.webm",
+  "title": "Transparencia360 AI",
+  "summary": "Peruvian municipal spending data is often too technical for everyday citizens to interpret clearly. Built for DevFest Lima 2026 with team SAYJTech, this web platform uses a Gemini function-calling agent, DuckDB analytics, and a FastAPI backend to explain MEF public budget data in plain language.",
+  "tags": ["Gemini API", "FastAPI", "DuckDB", "React", "Cloud Run"],
+  "year": "2026",
+  "role": "Backend & Cloud Run architecture",
+  "video": "/projects/hydro3d/transp.mp4",
+  "webm": "/projects/hydro3d/transp.webm",
   "poster": "/projects/hydro3d/poster.jpg",
-  "mediaAlt": "Screen recording of the Hydro3D terrain visualization and time scrubber",
-  "repoUrl": "https://github.com/sebastianbismarck"
+  "mediaAlt": "Screen recording of Transparencia360 AI answering municipal budget questions in natural language",
+  "repoUrl": "https://github.com/yadhiraST/transparencia360-ai",
+  "liveUrl": "https://transparencia360-ai-1cd17.web.app/"
 }
