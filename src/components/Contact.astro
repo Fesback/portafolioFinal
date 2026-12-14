@@ -1,6 +1,6 @@
 ---
+import { Icon } from 'astro-icon/components';
 import type { CollectionEntry } from 'astro:content';
-import ContactLink from './ContactLink.astro';
 import SectionHeader from './SectionHeader.astro';
 
 interface Props {
@@ -9,138 +9,496 @@ interface Props {
 
 const { profile } = Astro.props;
 
-const formatHandle = (url: string) =>
-  url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const emailSubject = encodeURIComponent('Hello Sebastián');
+const emailHref = `mailto:${profile.email}?subject=${emailSubject}`;
+const githubDisplay = profile.github.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const linkedinDisplay = 'linkedin.com/in/sebastian-bismarck';
 ---
 
-<section class="contact section grain theme-dark" id="contact" aria-labelledby="contact-title">
-  <div class="shell contact__inner">
-    <div class="contact__lead">
-      <SectionHeader
-        eyebrow="Contact"
-        title={['Let’s build', 'something together.']}
-        id="contact-title"
-        dark
-        class="contact__header"
-      />
+<section class="contact theme-dark" id="contact" aria-labelledby="contact-title" data-contact>
+  <div class="contact__grid-bg" aria-hidden="true"></div>
 
-      <p class="contact__copy" data-reveal>
-        Backend developer and systems engineering student. If you'd like to talk about a project or
-        an opportunity, write to me.
-      </p>
+  <div class="shell contact__inner">
+    <div class="contact__top">
+      <div class="contact__lead">
+        <SectionHeader
+          eyebrow="Contact"
+          title={['Let’s build', 'something together.']}
+          id="contact-title"
+          dark
+          class="contact__header"
+        />
+
+        <p class="contact__copy" data-contact-copy>
+          Backend developer and systems engineering student. If you'd like to talk about a project
+          or an opportunity, write to me.
+        </p>
+      </div>
+
+      <div class="contact__actions">
+        <a class="contact__btn contact__btn--primary" href={emailHref} data-contact-btn>
+          <span>Send an email</span>
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+        </a>
+        <a
+          class="contact__btn contact__btn--secondary"
+          href={profile.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-contact-btn
+        >
+          <span>Download resume</span>
+          <Icon name="lucide:arrow-down" aria-hidden="true" />
+        </a>
+      </div>
     </div>
 
-    <div class="contact__links" data-reveal>
-      <ContactLink
-        label="Email"
-        value={profile.email}
-        href={`mailto:${profile.email}`}
-        icon="mail"
-      />
-      <ContactLink
-        label="GitHub"
-        value={formatHandle(profile.github)}
-        href={profile.github}
-        icon="github"
-        external
-      />
-      <ContactLink
-        label="LinkedIn"
-        value={formatHandle(profile.linkedin)}
-        href={profile.linkedin}
-        icon="linkedin"
-        external
-      />
+    <div class="contact__strip" data-contact-strip>
+      <span class="contact__strip-line contact__strip-line--top" data-contact-line aria-hidden="true"></span>
+
+      <div class="contact__cells">
+        <a
+          class="contact__cell contact__cell--link"
+          href={`mailto:${profile.email}`}
+          aria-label={`Email: ${profile.email}`}
+          data-contact-cell="left"
+        >
+          <span class="contact__cell-fill" aria-hidden="true"></span>
+          <span class="contact__cell-label">Email</span>
+          <span class="contact__cell-value">{profile.email}</span>
+          <span class="contact__cell-arrow" aria-hidden="true">
+            <Icon name="lucide:arrow-up-right" />
+          </span>
+        </a>
+
+        <a
+          class="contact__cell contact__cell--link"
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`GitHub: ${githubDisplay}`}
+          data-contact-cell="right"
+        >
+          <span class="contact__cell-fill" aria-hidden="true"></span>
+          <span class="contact__cell-label">GitHub</span>
+          <span class="contact__cell-value">{githubDisplay}</span>
+          <span class="contact__cell-arrow" aria-hidden="true">
+            <Icon name="lucide:arrow-up-right" />
+          </span>
+        </a>
+
+        <a
+          class="contact__cell contact__cell--link"
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`LinkedIn: ${linkedinDisplay}`}
+          data-contact-cell="left"
+        >
+          <span class="contact__cell-fill" aria-hidden="true"></span>
+          <span class="contact__cell-label">LinkedIn</span>
+          <span class="contact__cell-value">{linkedinDisplay}</span>
+          <span class="contact__cell-arrow" aria-hidden="true">
+            <Icon name="lucide:arrow-up-right" />
+          </span>
+        </a>
+
+        <div class="contact__cell contact__cell--static" data-contact-cell="right">
+          <span class="contact__cell-label">Based in</span>
+          <span class="contact__cell-value">{profile.city}</span>
+          <span class="contact__cell-sub">PET · UTC−5</span>
+        </div>
+      </div>
+
+      <span class="contact__strip-line contact__strip-line--bottom" data-contact-line aria-hidden="true"></span>
     </div>
   </div>
 </section>
 
 <style>
   .contact {
+    position: relative;
     overflow: hidden;
+    padding-block: 56px;
     background-color: var(--color-charcoal);
     color: var(--color-chalk);
   }
 
+  .contact__grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-chalk) 3%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-chalk) 3%, transparent) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, #000 35%, transparent 80%);
+  }
+
   .contact__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact__top {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 64px;
-    align-items: end;
+    gap: 28px;
   }
 
   .contact__lead {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 32px;
+    gap: 14px;
+  }
+
+  :global(.contact__header) {
+    gap: 12px;
   }
 
   :global(.contact__header .section-title) {
+    font-size: clamp(30px, 3.2vw, 44px);
+    line-height: 1.1;
     color: var(--color-chalk);
   }
 
   .contact__copy {
-    max-width: 470px;
-    color: var(--color-chalk-dim);
-    font-size: 15px;
+    max-width: 50ch;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
     line-height: 1.7;
-  }
-
-  .contact__availability {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding-top: 6px;
-  }
-
-  .contact__availability .micro {
-    font-size: 8.5px;
-    letter-spacing: 0.15em;
     color: var(--color-chalk-dim);
   }
 
-  .contact__dot {
-    display: block;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background-color: var(--color-chalk);
-    box-shadow: 0 0 0 4px rgba(237, 237, 234, 0.09);
-  }
-
-  .contact__links {
+  .contact__actions {
     display: flex;
     flex-direction: column;
-    border-bottom: 1px solid transparent;
+    gap: 12px;
+    width: 100%;
   }
 
-  @media (min-width: 768px) {
-    :global(.contact__header) {
-      margin-bottom: 16px;
+  .contact__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 48px;
+    padding-inline: 20px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s var(--ease-editorial),
+      color 0.25s var(--ease-editorial),
+      border-color 0.25s var(--ease-editorial);
+  }
+
+  .contact__btn :global(svg) {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.25s var(--ease-editorial);
+  }
+
+  .contact__btn--primary {
+    background-color: var(--color-chalk);
+    color: var(--color-ink);
+  }
+
+  .contact__btn--primary:hover,
+  .contact__btn--primary:focus-visible {
+    background-color: #ffffff;
+  }
+
+  .contact__btn--primary:hover :global(svg),
+  .contact__btn--primary:focus-visible :global(svg) {
+    transform: translate(2px, -2px);
+  }
+
+  .contact__btn--secondary {
+    border: 1px solid var(--color-charcoal-2);
+    color: var(--color-chalk);
+  }
+
+  .contact__btn--secondary:hover,
+  .contact__btn--secondary:focus-visible {
+    border-color: var(--color-chalk-dim);
+    background-color: color-mix(in srgb, var(--color-chalk) 5%, transparent);
+  }
+
+  .contact__btn--secondary:hover :global(svg),
+  .contact__btn--secondary:focus-visible :global(svg) {
+    transform: translateY(2px);
+  }
+
+  .contact__strip {
+    position: relative;
+    margin-top: 36px;
+  }
+
+  .contact__strip-line {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-charcoal-2);
+    transform-origin: left center;
+  }
+
+  .contact__cells {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background-color: var(--color-charcoal-2);
+    gap: 1px;
+  }
+
+  .contact__cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 72px;
+    padding: 18px 20px;
+    overflow: hidden;
+    background-color: var(--color-charcoal);
+  }
+
+  .contact__cell--link:focus-visible {
+    outline: 2px solid var(--color-chalk);
+    outline-offset: -4px;
+  }
+
+  .contact__cell-fill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-chalk);
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .contact__cell--link:hover .contact__cell-fill,
+  .contact__cell--link:focus-visible .contact__cell-fill {
+    transform: scaleY(1);
+  }
+
+  .contact__cell-label,
+  .contact__cell-value,
+  .contact__cell-sub,
+  .contact__cell-arrow {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact__cell-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-chalk-dim);
+    transition: color 0.25s ease;
+  }
+
+  .contact__cell-value {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-chalk);
+    word-break: break-word;
+    transition: color 0.25s ease;
+  }
+
+  .contact__cell-sub {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    line-height: 1.2;
+    color: var(--color-chalk-dim);
+  }
+
+  .contact__cell-arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    display: inline-flex;
+    color: var(--color-chalk-dim);
+    transition:
+      color 0.25s ease,
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .contact__cell-arrow :global(svg) {
+    width: 12px;
+    height: 12px;
+  }
+
+  .contact__cell--link:hover .contact__cell-label,
+  .contact__cell--link:focus-visible .contact__cell-label,
+  .contact__cell--link:hover .contact__cell-value,
+  .contact__cell--link:focus-visible .contact__cell-value,
+  .contact__cell--link:hover .contact__cell-arrow,
+  .contact__cell--link:focus-visible .contact__cell-arrow {
+    color: var(--color-ink);
+  }
+
+  .contact__cell--link:hover .contact__cell-arrow,
+  .contact__cell--link:focus-visible .contact__cell-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  @media (min-width: 480px) {
+    .contact__cells {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 900px) {
-    .contact__inner {
-      grid-template-columns: minmax(0, 7fr) minmax(340px, 5fr);
-      gap: 64px;
+    .contact__top {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+      gap: 32px;
     }
 
-    .contact__links {
-      padding-bottom: 6px;
+    .contact__lead {
+      grid-column: 1 / 8;
+    }
+
+    .contact__actions {
+      grid-column: 9 / 13;
+      align-self: end;
+    }
+
+    .contact__btn {
+      height: 46px;
+    }
+
+    .contact__strip {
+      margin-top: 40px;
+    }
+
+    .contact__cells {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .contact__cell {
+      min-height: 96px;
+      padding: 22px 24px;
+    }
+
+    .contact__cell-value {
+      padding-right: 16px;
+    }
+
+    .contact__cell-arrow {
+      right: 24px;
+      bottom: 22px;
     }
   }
 
-  @media (min-width: 1200px) {
-    .contact__inner {
-      gap: 96px;
+  @media (prefers-reduced-motion: reduce) {
+    .contact__btn,
+    .contact__btn :global(svg),
+    .contact__cell-fill,
+    .contact__cell-label,
+    .contact__cell-value,
+    .contact__cell-arrow {
+      transition: none;
     }
-  }
 
-  @media (max-width: 600px) {
-    .contact__copy {
-      font-size: 15px;
+    .contact__btn:hover :global(svg),
+    .contact__btn:focus-visible :global(svg),
+    .contact__cell--link:hover .contact__cell-arrow,
+    .contact__cell--link:focus-visible .contact__cell-arrow {
+      transform: none;
     }
   }
 </style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const section = document.querySelector<HTMLElement>('[data-contact]');
+
+  if (section && !reduced.matches) {
+    const copy = section.querySelector<HTMLElement>('[data-contact-copy]');
+    const buttons = Array.from(section.querySelectorAll<HTMLElement>('[data-contact-btn]'));
+    const strip = section.querySelector<HTMLElement>('[data-contact-strip]');
+    const lines = Array.from(section.querySelectorAll<HTMLElement>('[data-contact-line]'));
+    const cells = Array.from(section.querySelectorAll<HTMLElement>('[data-contact-cell]'));
+
+    if (copy) {
+      gsap.fromTo(
+        copy,
+        { opacity: 0, x: -24 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: { trigger: section, start: 'top 84%', once: true },
+        },
+      );
+    }
+
+    if (buttons.length) {
+      gsap.fromTo(
+        buttons,
+        { opacity: 0, x: 24 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: { trigger: section, start: 'top 84%', once: true },
+        },
+      );
+    }
+
+    if (strip && lines.length) {
+      gsap.fromTo(
+        lines,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.9,
+          ease: 'power2.inOut',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: strip, start: 'top 90%', once: true },
+        },
+      );
+    }
+
+    if (strip && cells.length) {
+      gsap.fromTo(
+        cells,
+        {
+          opacity: 0,
+          x: (_index: number, el: HTMLElement) =>
+            el.dataset.contactCell === 'right' ? 20 : -20,
+        },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: { trigger: strip, start: 'top 90%', once: true },
+        },
+      );
+    }
+  }
+</script>
