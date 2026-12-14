@@ -10,5 +10,5 @@
   "poster": "/projects/citafacil/poster.jpg",
   "mediaAlt": "Real-time simulation of a Schwarzschild black hole showing relativistic shadow and gravitational lensing",
   "repoUrl": "https://github.com/Fesback/LabAgujeroNegro",
-  "liveUrl": "https://example.com"
+  "liveUrl": "https://schwarzschildlab.vercel.app/"
 }

@@ -9,6 +9,5 @@
   "webm": "/projects/novashop/nova.webm",
   "poster": "/projects/novashop/poster.jpg",
   "mediaAlt": "Screen recording of the NovaShop microservices workflow and commerce operations",
-  "repoUrl": "https://github.com/Fesback/NovaShopV2",
-  "liveUrl": "https://example.com"
+  "repoUrl": "https://github.com/Fesback/NovaShopV2"
 }
